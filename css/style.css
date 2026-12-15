@@ -1,0 +1,748 @@
+@charset "UTF-8";
+
+/* 共通部分
+------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+}
+
+ html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Zen Maru Gothic", sans-serif;
+  color: #4a4453;
+  line-height: 1.6;
+  background-color: #fcfbf5;
+  /* 方眼ノート風の薄い緑のグリッド背景 */
+  background-image:
+    linear-gradient(to right, #e6f4ea 1px, transparent 1px),
+    linear-gradient(to bottom, #e6f4ea 1px, transparent 1px);
+  background-size: 40px 40px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1; /* 余った縦のスペースをすべてメイン領域が埋める */
+}
+
+/* ステッカー */
+.bg-stickers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* 親の余白はクリックをすり抜ける */
+  z-index: 25; /* 作品カード（z-index: 1）より手前に出す */
+}
+
+.bg-sticker {
+  position: absolute;
+  height: auto;
+  pointer-events: auto; /* シール本体にはカーソルが当たるようにする */
+  cursor: pointer;
+}
+
+.sticker-1 {
+  top: 130px;
+  left: 2vw;
+  width: clamp(60px, 6vw, 68px);
+  rotate: -20deg;
+}
+
+.sticker-2 {
+  top: 190px;
+  right: 4vw;
+  width: clamp(50px, 4.5vw, 58px);
+  rotate: 15deg;
+}
+
+.sticker-3 {
+  top: 880px;
+  left: 1vw;
+  width: clamp(50px, 6vw, 58px);
+  rotate: 6deg;
+}
+
+.sticker-4 {
+    top: 1600px;
+    right: 1vw;
+    width: clamp(60px, 6vw, 68px);
+  }
+
+.sticker-5 {
+    top: 2200px;
+    left: 1vw;
+    width: clamp(40px, 4.5vw, 48px);
+  }
+
+.sticker-6 {
+    top: 2600px;
+    right: 2vw;
+    width: clamp(60px, 6vw, 68px);
+    rotate: 16deg;
+}
+
+.sticker-7 {
+  top: 3000px;
+  left: 1vw;
+  width: clamp(50px, 6vw, 60px);
+  rotate: -10deg;
+  }
+
+.sticker-8 {
+  top: 3600px;
+  right: 1vw;
+  width: clamp(60px, 5vw, 66px);
+  rotate: 11deg;
+}
+
+.sticker-9 {
+  top: 4500px;
+  left: 1vw;
+  width: clamp(60px, 5vw, 68px);
+  rotate: -15deg;
+}
+
+.sticker-10 {
+  top: 5500px;
+  right: 1vw;
+  width: clamp(60px, 6vw, 72px);
+  rotate: 7deg;
+}
+
+.sticker-11 {
+  top: 7980px;
+  left: 1vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -15deg;
+}
+
+@keyframes sticker-jelly {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(1.22, 0.82); }
+  50%  { transform: scale(0.88, 1.16); }
+  70%  { transform: scale(1.08, 0.94); }
+  100% { transform: scale(1, 1); }
+}
+
+.bg-sticker:hover {
+  animation: sticker-jelly 0.6s ease;
+}
+
+/* 拡大 */
+.lum-lightbox {
+  z-index: 1000;
+}
+
+.lum-lightbox img {
+  display: block;
+  margin: 0 auto;
+  width: min(85vw, 720px);
+  height: min(82vh, 640px);
+  object-fit: contain; /* 全体を見せたいとき */
+}
+
+a {
+  text-decoration: none;
+  color: #4a4453;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 矢印 */
+.back-to-top {
+  position: fixed; /* 画面の決まった位置に浮かせて固定 */
+  right: 20px;     /* 右端からの距離 */
+  bottom: 20px;    /* 下端からの距離 */
+  width: 48px;
+  height: 48px;
+  background-color: #b6b0f5;
+  color: #ffffff;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  z-index: 50;     /* 他の要素の上に重なるようにする */
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: #ab90fd;
+  transform: translateY(-4px);
+}
+
+/* ヘッダー
+------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  background-image: url("../images/kumachan_p.png");
+  background-size: cover;        /* 領域いっぱいに広げる */
+  background-position: center;   /* 中央基準で配置する */
+  background-repeat: no-repeat;  /* 繰り返さない */
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.site-logo img {
+  flex-shrink: 0;
+  width: 200px;
+  height: auto;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-list a {
+  font-size: 20px;
+  font-weight: 400;
+  color: #ffffff;
+  transition: color 0.3s;
+}
+
+.nav-list a:hover {
+  color: #845ef7;
+}
+
+/* メインビジュアル（カテゴリー選択エリア）
+------------------------------- */
+.category-section {
+  padding-top: 36px;
+}
+
+  .category-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: flex-end;
+  }
+
+  .category-list > li {
+  width: 40px;
+  flex: 0 0 auto; /* 各項目が文字幅まで縮まないようにする */
+  }
+
+.category-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: 10px;
+  transition: transform 0.3s;
+}
+
+.category-link:hover {
+  transform: translateY(-4px);
+}
+
+.folder-icon {
+  width: 60px;
+  height: auto;
+  display: block;
+}
+
+.category-label {
+  font-size: 60%;
+  color: #b5a3e9;
+  font-weight: 500;
+}
+
+/* 各セクション（作品一覧）
+------------------------------- */
+.works-section {
+  padding: 24px 0 80px;
+  scroll-margin-top: 120px;
+}
+
+.section-pill-title {
+  display: inline-block;
+  background-color: #bfe2cb;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 400;
+  padding: 8px 44px;
+  border-radius: 999px;
+  margin: 32px 32px 32px 10px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.work-card {
+  background-color: transparent;
+  transition: transform 0.3s;
+  position: relative;
+}
+
+.work-card:hover {
+  transform: translateY(-4px);
+}
+
+.work-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.work-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+
+}
+
+/* マスキングテープ */
+.work-tag {
+  position: absolute;
+  bottom: 10px;
+  left: -20px;
+  z-index: 2;
+  display: inline-block;
+  padding: 5px 18px; /* 左右を少し広めにしてテープ感を出す */
+  background-color: rgba(201, 191, 255, 0.6); 
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+
+  /* マスキングテープの質感と両端のギザギザ */
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 2px 5px rgba(90, 82, 115, 0.12);
+  clip-path: polygon(
+    4px 0%, calc(100% - 4px) 0%,
+    100% 15%, calc(100% - 3px) 30%, 100% 45%, calc(100% - 3px) 60%, 100% 75%, calc(100% - 3px) 90%, calc(100% - 4px) 100%,
+    4px 100%, 0% 90%, 3px 75%, 0% 60%, 3px 45%, 0% 30%, 3px 15%
+  );
+  /* transform: rotate(5deg); */
+  transition: transform 0.25s;
+  pointer-events: none;
+}
+
+.work-thumb {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+
+.fun {
+  background-color: rgba(247, 186, 209, 0.65); /* ピンク系 */
+}
+
+.personal {
+  background-color: rgba(168, 230, 241, 0.65); /* ピンク系 */
+}
+
+/* Profile画面
+------------------------------- */
+.profile-section {
+  padding: 20px 0 100px;
+}
+
+/* 見出しピルを薄いラベンダー色にする */
+.section-pill-title.profile-title {
+  background-color: #d2d0f7;
+  margin-left: 0;
+}
+
+.profile-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  margin-top: 10px;
+}
+
+.profile-icon {
+  width: clamp(160px, 42vw, 220px);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.profile-icon img {
+  width: 300px;
+  height: auto;
+}
+
+.profile-text {
+  color: #aca6e0; 
+  text-align: center;
+}
+
+.profile-item {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.profile-sentence {
+  font-size: clamp(14px, 1.8vw, 18px);
+  margin-bottom: 24px;
+}
+
+.profile-icon-img:hover {
+  animation: sticker-jelly 0.6s ease;
+}
+
+.profile-pointer {
+  width: 44px;
+  height: auto;
+}
+
+.profile-touch {
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: rotate(40deg);
+  pointer-events: none;
+}
+
+/* .profile-icon img より優先度を高くして44pxにする */
+.profile-icon .profile-pointer {
+  width: 30px;
+  height: auto;
+}
+
+.profile-touch-label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #b79ff2;
+}
+
+@keyframes sticker-jelly {
+  0%   { transform: scale(1, 1); }
+  30%  { transform: scale(1.22, 0.82); }
+  50%  { transform: scale(0.88, 1.16); }
+  70%  { transform: scale(1.08, 0.94); }
+  100% { transform: scale(1, 1); }
+}
+
+.sticker-12 {
+  top: 110px;
+  left: 4vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -12deg;
+}
+
+.sticker-13 {
+  top: 200px;
+  right: 4vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: 15deg;
+}
+
+.sticker-14 {
+  top: 650px;
+  left: 2vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -10deg;
+}
+
+.email-copy-box {
+  display: inline-block;
+  text-align: center;
+}
+
+.email-pill-btn {
+  padding: 10px 30px;
+  border: 1.5px solid #d2d0f7;
+  border-radius: 999px;
+  background-color: #ffffff;
+  color: #565075;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.email-pill-btn:hover {
+  transform: translateY(-2px);
+  background-color: #f4f3ff;
+}
+
+.email-hint {
+  display: block;
+  font-size: 12px;
+  color: #8f88c7;
+  text-align: center;
+}
+
+/* コピー完了時 */
+.email-pill-btn.is-copied {
+  background-color: rgba(186, 232, 222, 0.6); /* ミント色に変化 */
+  border-color: #9ed9cc;
+}
+
+.form-link {
+  color: rgba(73, 177, 154, 0.6);
+  text-decoration: underline;
+  text-underline-offset: 3px; /* 下線と文字のちょっとした隙間 */
+}
+
+.form-link:hover {
+  opacity: 0.75; /* カーソルを乗せたとき少し薄くする例 */
+}
+
+/* フッター
+------------------------------- */
+.site-footer {
+  position: relative;
+  width: 100%;
+  height: clamp(80px, 14vw, 150px); /* ここを小さくすると縦幅が短くなる */
+  overflow: hidden;
+}
+
+.footer-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 高さに合わせてトリミングして表示 */
+  object-position: center; /* 見せたい上下位置があれば top や bottom に変える */
+}
+
+/* PC表示
+------------------------------- */
+@media (min-width: 800px) {
+  .site-header {
+    padding: 24px 0;
+  }
+
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-items: center;
+  }
+
+  .site-logo img {
+  width: 300px;
+  height: auto;
+  }
+
+  .nav-list {
+    gap: 40px;
+  }
+
+  .nav-list a {
+    font-size: 26px;
+  }
+
+  .category-list {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  align-items: flex-end;
+  }
+
+  .category-list > li {
+  width: 70px;
+  flex: 0 0 auto; /* 各項目が文字幅まで縮まないようにする */
+  }
+
+  .folder-icon {
+    flex: none;
+    width: 60px;
+  }
+
+  .category-label {
+  font-size: 100%;
+  }
+
+  .category-link {
+  margin-bottom: 0px;
+}
+
+  .section-pill-title {
+    font-size: 30px;
+    padding: 10px 56px;
+  }
+
+  .section-pill-title.profile-title {
+  margin: 32px 0px 0px 0px;
+}
+
+  .works-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  /* ステッカー */ 
+  .bg-sticker {
+  position: absolute;
+  width: 80px;
+  height: auto;
+  pointer-events: auto; /* シール本体にはカーソルが当たるようにする */
+  cursor: pointer;
+  }
+
+.sticker-1 {
+  top: 120px;
+  left: 4vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -12deg;
+}
+
+.sticker-2 {
+  top: 190px;
+  right: 10vw;
+  width: clamp(60px, 6vw, 70px);
+  rotate: 15deg;
+}
+
+.sticker-3 {
+  top: 700px;
+  left: 6vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -6deg;
+}
+
+.sticker-4 {
+    top: 790px;
+    right: 2vw;
+    width: clamp(48px, 6vw, 100px);
+  }
+
+.sticker-5 {
+    top: 1120px;
+    left: 4vw;
+    width: clamp(48px, 6vw, 50px);
+  }
+
+.sticker-6 {
+    top: 1450px;
+    right: 8vw;
+    width: clamp(70px, 7vw, 80px);
+    rotate: 16deg;
+}
+
+.sticker-7 {
+  top: 1900px;
+  left: 5vw;
+  width: clamp(80px, 8vw, 90px);
+  rotate: -10deg;
+  }
+
+.sticker-8 {
+  top: 2400px;
+  right: 4vw;
+  width: clamp(44px, 5vw, 70px);
+  rotate: 8deg;
+}
+
+.sticker-9 {
+  top: 2500px;
+  left: 3vw;
+  width: clamp(40px, 4.5vw, 58px);
+  rotate: -15deg;
+}
+
+.sticker-10 {
+  top: 3000px;
+  right: 8vw;
+  width: clamp(48px, 6vw, 72px);
+  rotate: 7deg;
+}
+
+.sticker-11 {
+  top: 3200px;
+  left: 4vw;
+  width: clamp(48px, 6vw, 100px);
+  rotate: -15deg;
+}
+
+/* プロフィール PC表示 */ 
+.profile-body {
+    flex-direction: row;         /* 左右に並べる */
+    justify-content: center;     /* アイコン＋テキストの塊全体を中央寄せ */
+    align-items: center;         /* 上下中央に揃える */
+    gap: 100px;                   /* アイコンとテキストの間隔 */
+  }
+
+  .profile-text {
+    flex: 0 1 auto;              /* テキストが右へ広がりすぎず、塊としてまとまる */
+    text-align: left;            /* 左右並びのとき文字は左揃え */
+  }
+
+.profile-touch {
+  position: absolute;
+  bottom: -60px;
+  left: -30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: rotate(30deg);
+  pointer-events: none;
+}
+
+.profile-icon .profile-pointer {
+  width: 45px;
+  height: auto;
+}
+
+.sticker-12 {
+  top: 110px;
+  left: 4vw;
+  width: clamp(90px, 9vw, 100px);
+  rotate: -15deg;
+}
+
+.sticker-13 {
+  top: 280px;
+  right: 4vw;
+  width: clamp(90px, 9vw, 100px);
+  rotate: 15deg;
+}
+
+.sticker-14 {
+  top: 700px;
+  left: 4vw;
+  width: clamp(90px, 9vw, 100px);
+  rotate: -15deg;
+}
+
+
+}
+

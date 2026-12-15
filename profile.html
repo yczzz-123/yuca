@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio | 作品一覧</title>
+  <!-- Google Fonts（ロゴの丸文字や見出し用フォント） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Maru+Gothic&display=swap" rel="stylesheet">
+  <!-- 外部CSSファイルの読み込み -->
+  <link rel="stylesheet" href="css/style.css">
+  <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/luminous-lightbox/2.3.2/luminous-basic.min.css"
+    />
+  <meta name="robots" content="noindex" />
+</head>
+
+<body>
+  <!-- ヘッダー -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1 class="site-logo">
+        <a href="index.html" class="category-link">
+        <img src="images/logo.png" alt="SiteLogo">
+        </a>
+      </h1>
+
+    <nav class="category-nav" aria-label="カテゴリー選択">
+      <div class="container">
+        <ul class="category-list">
+          <li class="category-item">
+            <a href="index.html" class="category-link">
+              <img src="images/back-icon.png" alt="Back矢印" class="folder-icon">
+              <span class="category-label">Back</span>
+            </a>
+          </li>
+          <li class="category-item">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSfckevJvt8FK1GMVN401ISX9VVvMIi8ZrsFw-8gbeq7j9xd6A/viewform?usp=publish-editor" class="category-link" target="_blank" rel="noopener noreferrer">
+              <img src="images/mail-icon.png" alt="Mailアイコン" class="folder-icon">
+              <span class="category-label">Contact</span>
+            </a>
+          </li>          
+        </ul>
+      </div>
+    </nav>
+
+    </div>
+  </header>
+
+  <!-- メインコンテンツ -->
+  <main class="main-content">
+  
+  <!-- 背景シール装飾 -->
+    <div class="bg-stickers" aria-hidden="true">
+    <img src="images/sticker06.png" class="bg-sticker sticker-12">
+    <img src="images/sticker02.png" class="bg-sticker sticker-13">
+    <img src="images/sticker03.png" class="bg-sticker sticker-14">
+  </div>
+
+  <!-- 一番上に戻るボタン -->
+  <!-- <a href="#" class="back-to-top" aria-label="一番上に戻る">↑</a> -->
+
+ <section class="profile-section">
+      <div class="container">
+        <!-- 見出し -->
+        <h2 class="section-pill-title profile-title">Profile</h2>
+
+        <!-- 左：アイコン / 右：プロフィール文 -->
+        <div class="profile-body">
+          <div class="profile-icon">
+            <div class="profile-icon-img">
+            <img src="images/kuma_icon.png" alt="しろくまのアイコン">
+            </div>
+          <div class="profile-touch">
+            <img src="images/yubi.png" alt="指" class="profile-pointer" aria-hidden="true">
+            <span class="profile-touch-label">touch!</span>
+          </div>
+          </div>
+
+          <div class="profile-text">
+            <p class="profile-item">YUCA</p>
+            <p class="profile-sentence">
+              群馬県立女子大学 美学美術史学科卒業<br>
+              ポップなデザインやパステルカラーが得意<br>
+              色彩検定 2級<br>
+            </p>
+
+            <h3 class="profile-item">Likes</h3>
+            <p class="profile-sentence">カフェオレ / 動物 / ぬいぐるみ / VTuber</p>
+
+            <h3 class="profile-item">Contact</h3>
+            <p class="profile-sentence">メールもしくは <a href="https://docs.google.com/forms/d/e/1FAIpQLSfckevJvt8FK1GMVN401ISX9VVvMIi8ZrsFw-8gbeq7j9xd6A/viewform" class="form-link" target="_blank" rel="noopener noreferrer">Google フォーム</a> にてご連絡ください！</p>
+            <div class="email-copy-box">
+            <button type="button" class="email-pill-btn" onclick="copyEmail(this)">
+  yuca123p@gmail.com
+            </button>
+            <span class="email-hint">クリックしてコピー</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+<footer class="site-footer">
+  <img src="../website/images/kumachan_p.png" alt="" aria-hidden="true" class="footer-image">
+</footer>
+
+  <!-- JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/luminous-lightbox/2.3.2/luminous.min.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+<script>
+  function copyEmail(btn) {
+    const hint = btn.nextElementSibling;
+
+    navigator.clipboard.writeText('yuca123p@gmail.com');
+    btn.classList.add('is-copied');
+    if (hint) hint.textContent = 'コピーしました！';
+
+    setTimeout(() => {
+      btn.classList.remove('is-copied');
+      if (hint) hint.textContent = 'クリックしてコピー';
+    }, 1500);
+  }
+</script>
+</body>
+</html>
