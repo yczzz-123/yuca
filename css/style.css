@@ -211,7 +211,7 @@ img {
 
 .site-logo img {
   flex-shrink: 0;
-  width: 200px;
+  width: 300px;
   height: auto;
 }
 
@@ -556,7 +556,7 @@ img {
   }
 
   .site-logo img {
-  width: 300px;
+  width: 500px;
   height: auto;
   }
 
