@@ -367,7 +367,7 @@ img {
   background-color: rgba(168, 230, 241, 0.65); /* ピンク系 */
 }
 
-/* Profile画面
+/* プロフィール画面
 ------------------------------- */
 .profile-section {
   padding: 20px 0 100px;
@@ -696,13 +696,14 @@ img {
 .profile-body {
     flex-direction: row;         /* 左右に並べる */
     justify-content: center;     /* アイコン＋テキストの塊全体を中央寄せ */
-    align-items: center;         /* 上下中央に揃える */
+    align-items: flex-start;       
     gap: 100px;                   /* アイコンとテキストの間隔 */
   }
 
   .profile-text {
     flex: 0 1 auto;              /* テキストが右へ広がりすぎず、塊としてまとまる */
     text-align: left;            /* 左右並びのとき文字は左揃え */
+    margin-top: -65px;
   }
 
 .profile-touch {
@@ -715,6 +716,11 @@ img {
   gap: 2px;
   transform: rotate(30deg);
   pointer-events: none;
+}
+
+.profile-icon {
+  margin-top: 50px;
+  margin-left: -50px;
 }
 
 .profile-icon .profile-pointer {
